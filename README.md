@@ -65,4 +65,4 @@ Copiar el APK a un pendrive y abrirlo en la TV con su explorador de archivos.
 
 - Letra [Archivo](https://github.com/Omnibus-Type/Archivo), licencia SIL OFL 1.1 (`fuente/letras/licencia-archivo.txt`).
 - Nuvio, SmartTube, PlayStation y Wii U son marcas de sus dueños. Este proyecto no tiene relación con ellos.
-- La lámina de planetas del fondo es una imagen aportada por quien hizo el proyecto; conviene revisar sus derechos antes de hacerlo público.
+- La lámina de planetas del fondo es una imagen de dominio público.
