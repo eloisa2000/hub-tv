@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Negro y blanco, igual que el inicio. El foco de las listas va mas marcado, para verlo de lejos. -->
+    <style name="Hub" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorAccent">#FFFFFFFF</item>
+        <item name="android:colorControlHighlight">#52FFFFFF</item>
+        <item name="android:alertDialogTheme">@style/Cuadro</item>
+    </style>
+    <style name="Cuadro" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FFFFFFFF</item>
+        <item name="android:colorBackgroundFloating">#FF161617</item>
+        <item name="android:colorControlHighlight">#52FFFFFF</item>
+    </style>
+</resources>

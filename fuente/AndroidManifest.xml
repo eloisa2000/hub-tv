@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.hub">
+    <!-- Clima y pagina de configuracion para el celular. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Abrir el hub cuando la TV termina de encender. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <application android:label="Hub" android:icon="@drawable/icono" android:banner="@drawable/banner" android:allowBackup="false"
+        android:networkSecurityConfig="@xml/red" android:theme="@style/Hub">
+        <activity android:name="app.hub.HubActivity" android:exported="true" android:launchMode="singleTask"
+            android:stateNotNeeded="true" android:resumeWhilePausing="true"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|locale|layoutDirection|touchscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Solo se activa por un instante, para que Android vuelva a preguntar cual launcher usar (ver Inicio.preguntar). -->
+        <activity-alias android:name="app.hub.Otro" android:targetActivity="app.hub.HubActivity" android:exported="true" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <receiver android:name="app.hub.Arranque" android:exported="true">
+            <intent-filter android:priority="-999">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <activity android:name="app.hub.AppsActivity" android:exported="false" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize" />
+        <activity android:name="app.hub.TelefonoActivity" android:exported="false" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize" />
+        <activity android:name="app.hub.EntradaActivity" android:exported="false" android:taskAffinity="app.hub.entrada" android:excludeFromRecents="true" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize" />
+    </application>
+</manifest>

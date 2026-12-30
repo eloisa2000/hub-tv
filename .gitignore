@@ -1,0 +1,11 @@
+# La llave con que se firma el APK: quien la tenga puede hacer versiones falsas. Nunca va a git.
+*.jks
+*.keystore
+*.clave
+
+# Se generan al compilar
+*.apk
+
+# Bocetos y vistas previas del diseño
+/diseno-*/
+/vista-previa.png
